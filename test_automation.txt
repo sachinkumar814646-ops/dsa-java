@@ -1,0 +1,59 @@
+🔥 Complete Automation Testing Roadmap (Beginner → SDET)
+If you're starting your journey in Automation Testing, here’s a clear, practical, non-overwhelming roadmap to move from Manual QA → Automation Engineer → SDET.
+🛠️ Phase 1: Foundation (Weeks 1–4)
+Before touching automation tools, build strong fundamentals.
+📌 Learn:
+SDLC, STLC, Agile ceremonies
+Test case writing & design techniques (Boundary, Equivalence Partitioning, Decision Table)
+Bug life cycle, traceability, RTM
+Manual testing fundamentals
+👉 Tools change. Fundamentals stay.
+🧪 Phase 2: API Testing (Weeks 4–10)
+API automation is faster, more stable, and valued highly by companies.
+📌 Learn:
+Postman → Collections → Variables → Scripts
+API Auth: Basic, Bearer, OAuth2, JWT
+Tools to pick:
+Java → Rest Assured
+JavaScript/TS → Playwright API / SuperTest
+JSON handling, assertions, schema validation
+👉 Mastering API builds strong automation logic.
+🖥️ Phase 3: UI Automation (Weeks 10–22)
+Choose ONE automation tool and go deep.
+📌 Pick one:
+Playwright (Recommended)
+Selenium WebDriver
+📌 Learn:
+Locators (CSS, XPath, text, nth, role, smart locators)
+Page Object Model / Page Factory
+Reusable components, fixtures, utilities
+Parallel execution, cross-browser testing
+Handling waits, errors, API interception
+Reporting (Allure / Extent)
+👉 Clean code > More tests.
+🚀 Phase 4: DevOps & CI/CD Integration (Weeks 22–28)
+Automation is meaningful ONLY when integrated into pipelines.
+📌 Learn:
+Git basics → branching → PR reviews
+Jenkins / GitHub Actions
+Build → Test → Report pipelines
+Parallel tests → triggers
+Running tests in Docker containers
+👉 This is where you start thinking like an SDET.
+⚙️ Phase 5: Advanced Skill Building (Ongoing)
+This is your continuous learning zone.
+📌 Add gradually:
+Performance Testing (JMeter, K6)
+Docker – build/run containers
+Cloud platforms (AWS basics)
+Database testing (SQL)
+Mocking tools (WireMock / MSW)
+System design basics for SDETs
+Debugging network, async flows, failures
+👉 This stage never ends — evolve as the industry evolves.
+❤️ Final Advice for Every Aspiring SDET:
+✨ Don’t chase 10 tools at once
+ ✨ Pick one stack and master the fundamentals
+ ✨ Build projects, break things, debug, repeat
+ ✨ Consistency > Speed
+ ✨ You don’t need to be perfect to start — you need to start to become perfect

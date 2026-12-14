@@ -1,0 +1,3 @@
+Yes. Creational patterns are useful in database applications because database connections, repositories, query builders, drivers, and related objects often need controlled or flexible creation. For example, Factory can create different database implementations, Singleton can manage a shared connection, and Builder can construct complex queries.
+
+
