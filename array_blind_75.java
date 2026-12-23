@@ -374,3 +374,208 @@ class Solution {
         return maxArea;
     }
 }
+
+
+
+
+
+
+
+//MERGE SORT
+
+import java.util.Arrays;
+
+public class MergeSort {
+
+    public static void mergeSort(int[] arr, int left, int right) {
+
+        // Base condition
+        if (left >= right) {
+            return;
+        }
+
+        // Find middle
+        int mid = left + (right - left) / 2;
+
+        // Sort left half
+        mergeSort(arr, left, mid);
+
+        // Sort right half
+        mergeSort(arr, mid + 1, right);
+
+        // Merge both halves
+        merge(arr, left, mid, right);
+    }
+
+    public static void merge(
+        int[] arr, int left, int mid, int right
+    ) {
+
+        int n1 = mid - left + 1;
+        int n2 = right - mid;
+
+        int[] L = new int[n1];
+        int[] R = new int[n2];
+
+        // Copy left half
+        for (int i = 0; i < n1; i++) {
+            L[i] = arr[left + i];
+        }
+
+        // Copy right half
+        for (int j = 0; j < n2; j++) {
+            R[j] = arr[mid + 1 + j];
+        }
+
+        int i = 0;
+        int j = 0;
+        int k = left;
+
+        // Compare and merge
+        while (i < n1 && j < n2) {
+
+            if (L[i] <= R[j]) {
+                arr[k++] = L[i++];
+            } else {
+                arr[k++] = R[j++];
+            }
+        }
+
+        // Copy remaining left elements
+        while (i < n1) {
+            arr[k++] = L[i++];
+        }
+
+        // Copy remaining right elements
+        while (j < n2) {
+            arr[k++] = R[j++];
+        }
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {8, 4, 2, 6, 1, 3, 7, 5};
+
+        mergeSort(arr, 0, arr.length - 1);
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+
+
+
+
+
+
+
+
+
+
+//QUICK SORT
+
+import java.util.Arrays;
+
+public class QuickSort {
+
+    public static void quickSort(
+        int[] arr, int low, int high
+    ) {
+
+        if (low < high) {
+
+            // Partition the array
+            int pivotIndex = partition(arr, low, high);
+
+            // Sort left partition
+            quickSort(arr, low, pivotIndex - 1);
+
+            // Sort right partition
+            quickSort(arr, pivotIndex + 1, high);
+        }
+    }
+
+    public static int partition(
+        int[] arr, int low, int high
+    ) {
+
+        // Select last element as pivot
+        int pivot = arr[high];
+
+        int i = low - 1;
+
+        for (int j = low; j < high; j++) {
+
+            if (arr[j] <= pivot) {
+
+                i++;
+
+                // Swap elements
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+
+        // Place pivot at correct position
+        int temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+
+        return i + 1;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {8, 4, 2, 6, 1, 3, 7, 5};
+
+        quickSort(arr, 0, arr.length - 1);
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+
+
+
+
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {2, 4, 6, 8, 10};
+
+        int[] prefix = new int[arr.length];
+
+        prefix[0] = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+            prefix[i] = prefix[i - 1] + arr[i];
+        }
+
+        for (int num : prefix) {
+            System.out.print(num + " ");
+        }
+    }
+}
+
+
+
+
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {2, 4, 6, 8, 10};
+
+        int n = arr.length;
+
+        int[] suffix = new int[n];
+
+        suffix[n - 1] = arr[n - 1];
+
+        for (int i = n - 2; i >= 0; i--) {
+            suffix[i] = suffix[i + 1] + arr[i];
+        }
+
+        for (int num : suffix) {
+            System.out.print(num + " ");
+        }
+    }
+}
