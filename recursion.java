@@ -383,3 +383,67 @@ public class Main {
 
 
 
+
+public class Main {
+
+    static void permutation(String str, String ans) {
+
+        if (str.length() == 0) {
+            System.out.println(ans);
+            return;
+        }
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            String remaining =
+                str.substring(0, i) +
+                str.substring(i + 1);
+
+            permutation(remaining, ans + ch);
+        }
+    }
+
+    public static void main(String[] args) {
+        permutation("ABC", "");
+    }
+}
+
+
+
+
+
+public class Main {
+
+    static void combination(
+        int[] arr, int index, String ans, int r
+    ) {
+
+        if (r == 0) {
+            System.out.println(ans);
+            return;
+        }
+
+        if (index == arr.length) {
+            return;
+        }
+
+        // Select current element
+        combination(
+            arr, index + 1, ans + arr[index] + " ", r - 1
+        );
+
+        // Skip current element
+        combination(arr, index + 1, ans, r);
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {1, 2, 3};
+
+        combination(arr, 0, "", 2);
+    }
+}
+
+
